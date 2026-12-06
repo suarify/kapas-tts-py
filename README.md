@@ -1,20 +1,11 @@
 # kapas-tts
 
-Tiny Bahasa Melayu text-to-speech in Python. One trained 513k-parameter model,
-six voice styles, fully offline after the first model download.
+Tiny Bahasa Melayu text-to-speech in Python. This `feature/mit-python` branch is an MIT license-compliance test: clean-room Python code, no GPL vendored tooling, no `piper-tts`, no espeak-ng.
 
 ## Install
 
-Install from GitHub:
-
 ```sh
-pip install git+https://github.com/suarify/kapas-tts-py.git
-```
-
-Or from a local wheel:
-
-```sh
-pip install dist/kapas_tts-0.1.0-py3-none-any.whl
+pip install git+https://github.com/suarify/kapas-tts-py.git@feature/mit-python
 ```
 
 ## Usage
@@ -32,14 +23,20 @@ r.save("suara.wav")
 `manja` (playful), `radio` (band-limited).
 
 ### CLI
+
 ```sh
 kapas-tts "Apa khabar?" --preset kamarul -o suara.wav
 ```
 
+## Backend
+
+This test branch runs the MIT Piper-derived `teacher.onnx` through ONNX Runtime with a clean-room Malay G2P. It is for license testing; the main branch still contains the tiny student runtime.
+
 ## Model files
+
 Downloaded from Hugging Face and cached in `~/.cache/kapas-tts/` on first use.
-No weights are bundled in the Python wheel.
+No weights are bundled in the wheel.
 
 ## License
-GPL-3.0-or-later — this package vendors GPL-3.0 TTS tooling. See
-[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). Model weights are MIT.
+
+MIT — see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
