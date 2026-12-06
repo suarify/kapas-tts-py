@@ -70,3 +70,17 @@ Generated with the MIT Python core; no cloud inference claim.
 - `Saya suka nasi lemak.` `nasi-lemak.wav`: <audio controls src="https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/nasi-lemak.wav"></audio> [download nasi-lemak.wav](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/nasi-lemak.wav)
 
 All sample files: [samples/](https://github.com/suarify/kapas-tts-py/tree/main/samples)
+
+
+## Keywords
+
+keyword, keywords, 	ag, 	ags, label, description, github-topic, 	opic, discoverability, kapas, kapas-tts, kapas-tts-py, kapas-tts-js, kapasTTS, kapas-g2p, kapas-voice, suarify, malay-tts, malay, malay-only, ahasa-melayu, malay-language, 	ext-to-speech, speech-synthesis, 	ts, 	iny-tts, ultralight, low-power, on-device, offline, 
+o-cloud, edge-ai, python, cli, onnx, onnx-runtime, 	eacher-onnx, clean-room, malay-g2p, 
+o-piper-tts, 
+o-gpl, mit, mit-license, open-source, streaming, chunked-streaming, katijah, kamarul, ina, hakim, manja, 
+adio, sample-audio, sample-wav, 
+asi-lemak, ssalamualaikum, 
+ot-certified, 
+o-speed-claim, 
+o-cer-wer-claim, 
+o-utmos-claim.
