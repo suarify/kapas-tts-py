@@ -53,12 +53,20 @@ No weights are bundled in the wheel.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+MIT - see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
-## Samples generated with the MIT Python core
+## Quality + speed
+
+No published Kapas Python **CER**, **WER**, **UTMOS**, `RTF`, or apples-to-apples speed table against other TTS is included; those are **not measured here**. `UTMOS` is a naturalness score, not CER/WER. This Python package uses MIT `teacher.onnx`, not necessarily the same tiny JS `weights.q8h.bin` runtime; sound and speed can differ. `CER`, `WER`, `UTMOS`, `RTF`, total synthesis, `TTFA`, model size, RAM, kWh, and hardware must be measured on the same Malay test set, reference transcript, voice, sample rate, hardware, warmup, and baseline before claiming quality or speed wins; no `CER=0`, `WER=0`, `UTMOS`, zero-kWh, or equal-quality claim. Chunked streaming reduces time-to-first-partial; total synthesis still scales with text length.
+
+## Sample audio
+
+Generated with the MIT Python core; no cloud inference claim.
 
 <img src="https://raw.githubusercontent.com/suarify/kapas-tts-py/main/assets/avatar.png" alt="Kapas TTS avatar" width="120" />
 
-- [Selamat pagi, apa khabar?](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/selamat-pagi.wav)
-- [Assalamualaikum, selamat datang ke Kapas TTS.](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/assalamualaikum.wav)
-- [Saya suka nasi lemak.](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/nasi-lemak.wav)
+- `Selamat pagi, apa khabar?` `selamat-pagi.wav`: <audio controls src="https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/selamat-pagi.wav"></audio> [download selamat-pagi.wav](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/selamat-pagi.wav)
+- `Assalamualaikum, selamat datang ke Kapas TTS.` `assalamualaikum.wav`: <audio controls src="https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/assalamualaikum.wav"></audio> [download assalamualaikum.wav](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/assalamualaikum.wav)
+- `Saya suka nasi lemak.` `nasi-lemak.wav`: <audio controls src="https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/nasi-lemak.wav"></audio> [download nasi-lemak.wav](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/nasi-lemak.wav)
+
+All sample files: [samples/](https://github.com/suarify/kapas-tts-py/tree/main/samples)
