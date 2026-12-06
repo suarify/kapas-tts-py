@@ -18,6 +18,20 @@ r = tts.synthesize("Selamat pagi, apa khabar?", preset="kamarul")
 r.save("suara.wav")
 ```
 
+### Streaming
+
+```python
+# streaming flag
+for chunk in tts.synthesize(text, preset="kamarul", stream=True, max_chunk_length=220):
+    chunk.save("chunk.wav")
+
+# or call stream() directly
+for chunk in tts.stream(text, preset="kamarul"):
+    ...
+```
+
+Chunked streaming starts the first sentence/comma chunk early; each ONNX call is still synchronous per chunk.
+
 ### Voice styles
 `katijah` (original), `kamarul` (deeper), `aina` (brighter), `hakim` (darker),
 `manja` (playful), `radio` (band-limited).

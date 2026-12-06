@@ -50,6 +50,44 @@ def _download(repo: str, cache_dir: Path) -> Path:
     return folder
 
 
+
+
+def split_streaming_text(text: str, max_chars: int = 220) -> list[str]:
+    """Split text into sentence/comma chunks for streaming synthesis."""
+    parts: list[str] = []
+    buf = ""
+    import re
+
+    for chunk in re.split(r"(?<=[.!?…])\s+|\n+", text):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        if (buf + " " + chunk).strip().__len__() > max_chars and buf:
+            parts.append(buf)
+            buf = chunk
+        else:
+            buf = (buf + " " + chunk).strip()
+    if buf:
+        parts.append(buf)
+
+    out: list[str] = []
+    for part in parts:
+        if len(part) <= max_chars:
+            out.append(part)
+            continue
+        sub = re.split(r"[,;]\s*", part)
+        b = ""
+        for s in sub:
+            if (b + ", " + s).strip().__len__() > max(80, max_chars - 60) and b:
+                out.append(b)
+                b = s
+            else:
+                b = (b + ", " + s).strip()
+        if b:
+            out.append(b)
+    return out or [text.strip()]
+
+
 class KapasTTS:
     """MIT Python wrapper around the MIT Kapas/Piper ONNX teacher."""
 
@@ -84,7 +122,24 @@ class KapasTTS:
         session = ort.InferenceSession(str(folder / "teacher.onnx"), opts, providers=["CPUExecutionProvider"])
         return cls(folder, config, manifest, session)
 
-    def synthesize(self, text: str, preset: str = "katijah") -> AudioResult:
+    def synthesize(
+        self,
+        text: str,
+        preset: str = "katijah",
+        stream: bool = False,
+        max_chunk_length: int = 220,
+    ):
+        """Return AudioResult, or if stream=True a generator of AudioResult chunks."""
+        if stream:
+            return self.stream(text, preset=preset, max_chunk_length=max_chunk_length)
+        return self._synthesize(text, preset=preset)
+
+    def stream(self, text: str, preset: str = "katijah", max_chunk_length: int = 220):
+        """Yield AudioResult chunks from sentence/comma splits."""
+        for chunk in split_streaming_text(text, max_chunk_length):
+            yield self._synthesize(chunk, preset=preset)
+
+    def _synthesize(self, text: str, preset: str = "katijah") -> AudioResult:
         if not text or not text.strip():
             raise ValueError("KapasTTS.synthesize: empty text")
         phonemes = self.g2p.phonemize(text.strip())
