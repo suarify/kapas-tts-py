@@ -40,3 +40,11 @@ No weights are bundled in the wheel.
 ## License
 
 MIT — see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+## Samples generated with the MIT Python core
+
+<img src="https://raw.githubusercontent.com/suarify/kapas-tts-py/main/assets/avatar.png" alt="Kapas TTS avatar" width="120" />
+
+- [Selamat pagi, apa khabar?](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/selamat-pagi.wav)
+- [Assalamualaikum, selamat datang ke Kapas TTS.](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/assalamualaikum.wav)
+- [Saya suka nasi lemak.](https://raw.githubusercontent.com/suarify/kapas-tts-py/main/samples/nasi-lemak.wav)
