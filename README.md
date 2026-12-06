@@ -1,11 +1,11 @@
 # kapas-tts
 
-Tiny Bahasa Melayu text-to-speech in Python. This `feature/mit-python` branch is an MIT license-compliance test: clean-room Python code, no GPL vendored tooling, no `piper-tts`, no espeak-ng.
+Tiny Bahasa Melayu text-to-speech in Python. MIT clean-room Python code; no GPL vendored tooling, no `piper-tts`, no espeak-ng.
 
 ## Install
 
 ```sh
-pip install git+https://github.com/suarify/kapas-tts-py.git@feature/mit-python
+pip install git+https://github.com/suarify/kapas-tts-py.git@main
 ```
 
 ## Usage
@@ -30,7 +30,7 @@ kapas-tts "Apa khabar?" --preset kamarul -o suara.wav
 
 ## Backend
 
-This test branch runs the MIT Piper-derived `teacher.onnx` through ONNX Runtime with a clean-room Malay G2P. It is for license testing; the main branch still contains the tiny student runtime.
+This MIT package runs the MIT Piper-derived `teacher.onnx` through ONNX Runtime with a clean-room Malay G2P.
 
 ## Model files
 
