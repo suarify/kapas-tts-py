@@ -5,25 +5,21 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kapas-tts"
 version = "0.1.0"
-description = "Tiny Bahasa Melayu text-to-speech — 513k-param model, offline, Python API and CLI"
+description = "Tiny Bahasa Melayu text-to-speech — MIT clean-room Python core, offline ONNX inference"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "GPL-3.0-or-later" }
+license = { text = "MIT" }
 authors = [{ name = "Suarify", email = "suarify.my@gmail.com" }]
-keywords = ["tts", "malay", "bahasa-melayu", "speech", "offline", "kapas"]
+keywords = ["tts", "malay", "bahasa-melayu", "speech", "offline", "kapas", "mit"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "License :: OSI Approved :: MIT License",
   "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
   "numpy",
   "soundfile",
-  "scipy",
   "onnxruntime",
-  "onnx",
-  "piper-tts",
-  "torch",
 ]
 
 [project.optional-dependencies]
@@ -34,6 +30,3 @@ kapas-tts = "kapas_tts.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["kapas_tts*"]
-
-[tool.setuptools.package-data]
-kapas_tts = ["vendor/tools/*.py", "vendor/*.py", "vendor/kapas_vendor/**/*"]
