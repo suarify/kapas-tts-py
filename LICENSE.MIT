@@ -78,7 +78,8 @@ Two algorithm reimplementations are worth naming, since neither is a copy:
 
 Upstream licences, checked rather than assumed:
 
-  rhasspy/piper             MIT
+  rhasspy/piper             MIT (upstream repo)
+  PyPI piper-tts            GPL-3.0-or-later (installed dependency)
   rhasspy/piper-phonemize   MIT
   espeak-ng/espeak-ng       GPL-3.0   <- the only copyleft input
   hexgrad/kokoro            Apache-2.0
