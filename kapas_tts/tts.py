@@ -143,6 +143,8 @@ class KapasTTS:
         if not text or not text.strip():
             raise ValueError("KapasTTS.synthesize: empty text")
         phonemes = self.g2p.phonemize(text.strip())
+        if not any(c.isalpha() for c in phonemes):
+            raise ValueError("KapasTTS.synthesize: no speakable letters in text")
         ids = self.g2p.to_ids(phonemes)
         audio = self.session.run(
             None,

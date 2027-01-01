@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kapas-tts"
-version = "0.1.0"
+version = "0.1.1"
 description = "Tiny Bahasa Melayu text-to-speech — MIT clean-room Python core, offline ONNX inference"
 readme = "README.md"
 requires-python = ">=3.10"
